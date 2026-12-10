@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StockPeg — Tokenized-Stocks Parity Board</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>StockPeg</h1>
+    <p class="tagline">The tokenized-stocks parity agent — how far is each xStock trading from its CoinGecko reference price, right now?</p>
+    <p class="meta"><span id="mode">loading…</span> · <span id="updated">—</span> · <button id="refresh">Refresh now</button></p>
+  </header>
+
+  <main>
+    <section id="board-section">
+      <h2>Parity board <span class="hint">ranked by |dislocation| — click a row for detail</span></h2>
+      <table id="board">
+        <thead>
+          <tr><th>Token</th><th>Reference price</th><th>Worst pool</th><th>Dislocation</th><th>Verdict</th><th>Cheapest venue</th><th>Cross-pool spread</th><th>24h volume</th></tr>
+        </thead>
+        <tbody id="board-body"><tr><td colspan="8">Loading live data from CoinGecko…</td></tr></tbody>
+      </table>
+      <p class="legend">
+        <span class="badge ok">OK &lt; 50 bps</span>
+        <span class="badge watch">WATCH 50–150 bps</span>
+        <span class="badge alert">ALERT ≥ threshold (default 100 bps = 1.0%)</span>
+        Pools below $5,000 reserve are excluded from scoring. Dislocation usually widens when the underlying stock market is closed.
+      </p>
+    </section>
+
+    <section id="detail-section" hidden>
+      <h2 id="detail-title">Token detail</h2>
+      <div id="detail"></div>
+      <h3>Act on it — Solana Blink</h3>
+      <p id="blink-desc"></p>
+      <p><a id="blink-link" href="#" target="_blank" rel="noopener">Open the Action</a>
+      <span class="hint">(paste the URL into any Blink-compatible wallet / feed to trade the dislocation via Jupiter in one click)</span></p>
+      <h3>Latest brief</h3>
+      <pre id="brief">—</pre>
+    </section>
+
+    <section id="briefs-section">
+      <h2>Briefs</h2>
+      <ul id="briefs"><li>—</li></ul>
+    </section>
+
+    <section id="about">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>CoinGecko Onchain</strong> gives the reference price for each tokenized stock plus every DEX pool price (<code>/onchain/networks/solana/tokens/{mint}?include=top_pools</code>).</li>
+        <li><strong>StockPeg scores parity:</strong> each pool vs the reference (fallback: deepest pool vs second pool). Thin pools (&lt; $5k reserve) are ignored.</li>
+        <li>On a threshold crossing, the watchdog writes a <strong>grounded brief</strong> — every number cites its source — and optionally pings Telegram.</li>
+        <li>Each token has a <strong>Solana Blink (Action)</strong> that builds a Jupiter swap for your wallet to sign, so you can buy the discount (or sell the premium) in one click.</li>
+      </ol>
+      <p>This is a price-parity signal, not a safety verdict. StockPeg does not score rug risk or token safety.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data by CoinGecko API · Prices from CoinGecko Onchain (GeckoTerminal) · Solana RPC for mint facts · Quotes from Jupiter Swap API v1 · Not financial advice.</p>
+    <p>Built during the Long Tail — CoinGecko API Hackathon on Solana (AI Agents track), 8–15 Dec 2026.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+data/alert-state.json
+data/board.json
+briefs/*.md
+!briefs/samples/
+.DS_Store
