@@ -13,6 +13,17 @@ when a token crosses its threshold it writes a **grounded brief** (every number 
 and exposes a **Solana Blink (Action)** with a live Jupiter swap quote — so you can buy the
 discount (or sell the premium) in one click.
 
+## Demo
+
+Watch the 2:45 demo video: [StockPeg demo on YouTube](https://www.youtube.com/watch?v=elC4woCYm6k) — the parity board,
+a live CLI scan, a grounded brief, and the Solana Blink, narrated end to end.
+
+![Parity board — 9 tokenized stocks ranked by dislocation](demo/board.png)
+
+![Token detail — pools, on-chain facts, and the Solana Blink](demo/detail.png)
+
+![Grounded brief — every number cites its source](demo/brief.png)
+
 ## Why this is different
 
 Most Solana token agents in this space are **risk scanners**: rug checks, honeypot detectors,
